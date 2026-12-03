@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pombinha News v2 – O bico que não cala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow:wght@400;600;800&display=swap">
+<style>
+:root{--paper:#fff3b0;--ink:#16141f;--siren:#e5002b;--navy:#0d2b7a;--card:#fffdf0;--muted:#5a5568;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1730;--ink:#fff3b0;--siren:#ff3b5c;--navy:#7fa0ff;--card:#262042;--muted:#b9b2d6}}
+:root[data-theme="dark"]{--paper:#1b1730;--ink:#fff3b0;--siren:#ff3b5c;--navy:#7fa0ff;--card:#262042;--muted:#b9b2d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.alert{background:var(--siren);color:#fff;display:flex;overflow:hidden;border-bottom:4px solid var(--ink)}
+.alert b{background:var(--ink);color:var(--paper);padding:8px 14px;font-family:"Bowlby One",Impact,sans-serif;white-space:nowrap;z-index:1}
+.track{display:flex;gap:48px;padding:8px 0;white-space:nowrap;animation:run 45s linear infinite;font-weight:800}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes pisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.track,.live{animation:none}}
+header.mast{padding:22px 0 16px;text-align:center;border-bottom:6px double var(--ink)}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.mast h1{font-size:clamp(2.4rem,9vw,5.4rem);color:var(--siren);text-shadow:4px 4px 0 var(--ink);letter-spacing:-1px}
+.mast p{margin:8px 0 0;font-weight:800;color:var(--navy)}
+.mast small{display:block;color:var(--muted);margin-top:4px}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 0}
+.bar2 select{width:auto;padding:6px 10px}
+#status{font-weight:800;color:var(--siren);min-height:1.5em;margin:8px 0}
+.hero{margin:22px 0;background:var(--siren);color:#fff;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:24px;transform:rotate(-1deg)}
+.hero h2{font-size:clamp(1.8rem,6vw,3.2rem);margin:10px 0}
+.hero p{max-width:62ch;font-size:1.1rem}
+.tag{display:inline-block;background:var(--ink);color:#fff3b0;padding:4px 10px;font-weight:800;margin-right:8px}
+.live{display:inline-block;background:#fff;color:var(--siren);padding:4px 10px;font-weight:800;border:2px solid var(--ink);animation:pisca 1.2s infinite}
+.extra{background:#fff3b0;color:var(--siren);padding:4px 10px;font-weight:800;border:2px solid var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.term{font-size:1.3rem;letter-spacing:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts a,.acts button,button.v,button.send,button.ok{font:inherit;font-weight:800;font-size:.95rem;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 12px;cursor:pointer;text-decoration:none}
+.acts a:hover,.acts button:hover,button.v:hover,button.send:hover,button.ok:hover{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin:24px 0}
+.news{background:var(--card);color:var(--ink);border:3px solid var(--ink);padding:16px}
+.news:nth-child(3n+1){transform:rotate(.6deg)}
+.news:nth-child(3n+2){border-left:12px solid var(--navy)}
+.news:nth-child(3n){border-top:12px solid var(--siren)}
+.news h3{font-size:1.3rem;margin:8px 0}
+.news p{margin:6px 0}
+.cat{font-weight:800;color:var(--navy)}
+.by{color:var(--muted);font-size:.9rem}
+section.box{border:4px solid var(--ink);background:var(--card);padding:20px;margin:30px 0}
+section.box h2{font-size:1.8rem;color:var(--navy);margin-bottom:12px}
+.votes{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.bar{height:22px;background:var(--paper);border:3px solid var(--ink);display:flex;margin-top:12px}
+.bar i{display:block;background:var(--siren);transition:width .4s}
+.bar u{display:block;background:var(--navy);flex:1}
+form{display:grid;gap:12px}
+label{font-weight:800;display:grid;gap:4px}
+input,textarea,select{font:inherit;padding:10px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--navy);outline-offset:2px}
+.rank li{margin:4px 0}
+.fila{border:3px dashed var(--ink);padding:12px;margin:10px 0;background:var(--paper)}
+.rules{columns:2 260px;gap:24px;padding-left:18px}
+footer{border-top:6px double var(--ink);text-align:center;padding:22px 16px 34px;font-weight:600;color:var(--muted)}
+.hide{display:none}
+.news,.hero,.fila{overflow-wrap:anywhere}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+@media(max-width:560px){.hero{transform:none;box-shadow:5px 5px 0 var(--ink);padding:16px}.mast h1{text-shadow:2px 2px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<div class="alert"><b>PLANTÃO</b><div class="track" id="track"></div></div>
+<header class="mast wrap">
+  <div class="logo"><span id="mascote"></span><h1>Pombinha News</h1></div>
+  <p>O bico que não cala. Voando baixo, pousando na treta.</p>
+  <small id="edicao"></small>
+</header>
+<main class="wrap">
+  <p style="border:2px dashed var(--ink);padding:10px"><strong>Modo demonstração:</strong> notícias fictícias e interações salvas apenas neste navegador. Nada é enviado a um servidor.</p>
+  <div class="bar2">
+    <button class="ok" id="modo" type="button">Ativar modo editor (local)</button>
+    <label>Edição <select id="eds"></select></label>
+    <span id="prox"></span>
+  </div>
+  <div id="status" role="status" aria-live="polite">Carregando a edição demonstrativa…</div>
+  <article class="hero hide" id="hero"></article>
+  <div class="grid" id="grid"></div>
+
+  <section class="box">
+    <h2>Tribunal da Pombinha</h2>
+    <p>Caso fictício da semana: sumiram os biscoitos da reunião da Vila. O pombo suspeito é culpado ou inocente?</p>
+    <div class="votes"><button class="v" data-v="c">Culpado</button><button class="v" data-v="i">Inocente</button></div>
+    <div class="bar" aria-hidden="true"><i id="bc"></i><u></u></div>
+    <p id="res" aria-live="polite"></p>
+  </section>
+
+  <section class="box">
+    <h2>Ranking dos pombos</h2>
+    <p id="ouro">Sem pombo de ouro ainda. Publique com apelido para entrar na disputa.</p>
+    <ol class="rank" id="rank"></ol>
+  </section>
+
+  <section class="box hide" id="modbox">
+    <h2>Fila de aprovação (só editores)</h2>
+    <div id="fila"></div>
+  </section>
+
+  <section class="box">
+    <h2>Caixa de denúncia anônima</h2>
+    <p id="dica">Mande a fofoca. O editor aprova antes de ir ao ar.</p>
+    <form id="f">
+      <label>Manchete<input id="t" required maxlength="100"></label>
+      <label>O que rolou<textarea id="b" rows="4" required maxlength="400"></textarea></label>
+      <div class="row">
+        <label>Seção<select id="c"><option>Breaking News</option><option selected>Plantão da Treta</option><option>Quarta da Lamentação</option><option>Exclusivo</option><option>Print Oficial</option><option>Fala que Eu Não Disse</option><option>Classificados</option><option>Horóscopo da Vila Treta</option><option>Erramos</option></select></label>
+        <label>Termômetro da Treta<select id="n"><option value="1">1 pombo: ventinho</option><option value="2">2 pombos: cochicho</option><option value="3" selected>3 pombos: tem treta</option><option value="4">4 pombos: grupo em chamas</option><option value="5">5 pombos: edição extra</option></select></label>
+      </div>
+      <label>Apelido (opcional, para pontuar no ranking)<input id="by" maxlength="30"></label>
+      <label class="hide" id="xl"><span><input type="checkbox" id="ex"> Marcar como edição extra</span></label>
+      <button class="send" type="submit">Enviar para a Pombinha</button>
+    </form>
+  </section>
+
+  <section class="box">
+    <h2>Regras de ouro</h2>
+    <ul class="rules">
+      <li>Alvo rotativo: ninguém vira saco de pancada fixo.</li>
+      <li>Direito de resposta: quem for citado rebate na edição seguinte.</li>
+      <li>Fora da zona: saúde, família, dinheiro e traição séria.</li>
+      <li>A graça é a situação, nunca humilhar a pessoa.</li>
+      <li>Todo mundo entra na brincadeira, inclusive o editor.</li>
+    </ul>
+  </section>
+</main>
+<footer>Pombinha News: jornalismo sério sobre assuntos ridículos. Qualquer semelhança com a Vila Treta é pura apuração.</footer>
+
+<script>
+var db=null,user=null,dl=null,uid=null,isAdmin=false,NEWS=[],TIPS=[],VOTES=[],curEd=null,got=false;
+var START=new Date(2026,11,4).getTime();
+var ED_NOW=Math.max(1,Math.floor((Date.now()-START)/6048e5)+1);
+function $(i){return document.getElementById(i)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function pombos(n){return "🕊️".repeat(Math.max(0,Math.min(5,Math.trunc(Number(n)||0))))}
+function status(s){$("status").textContent=s}
+function pomba(m){
+  var eyes=m==="choc"?'<circle cx="44" cy="28" r="7" fill="#fff" stroke="#16141f" stroke-width="2"/><circle cx="45" cy="28" r="2.5" fill="#16141f"/>':m==="oculos"?'<rect x="34" y="23" width="24" height="10" rx="3" fill="#16141f"/>':'<circle cx="44" cy="28" r="4" fill="#16141f"/><path d="M37 22l13 3" stroke="#16141f" stroke-width="2"/>';
+  return '<svg viewBox="0 0 80 70" width="84" height="74" role="img" aria-label="Pombinha, a mascote"><path d="M14 44q-12 6-10 16 12-2 18-10z" fill="#d6d0e8" stroke="#16141f" stroke-width="2"/><ellipse cx="38" cy="46" rx="26" ry="18" fill="#fff" stroke="#16141f" stroke-width="3"/><circle cx="42" cy="28" r="17" fill="#fff" stroke="#16141f" stroke-width="3"/>'+eyes+'<path d="M58 30l16 4-16 6z" fill="#ff9d00" stroke="#16141f" stroke-width="2"/></svg>';
+}
+function wrap(ctx,text,x,y,w,lh){var ws=text.split(" "),line="",yy=y;ws.forEach(function(wd){var t=line?line+" "+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,yy);line=wd;yy+=lh}else line=t});ctx.fillText(line,x,yy);return yy+lh}
+async function capa(it){
+  var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
+  x.fillStyle="#fff3b0";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#16141f";x.fillRect(0,0,1080,150);
+  x.fillStyle="#fff3b0";x.font="72px 'Bowlby One',Impact,sans-serif";x.fillText("POMBINHA NEWS",60,102);
+  x.fillStyle="#0d2b7a";x.font="bold 34px Barlow,Arial,sans-serif";x.fillText("Edição nº "+(it.ed||ED_NOW)+(it.extra?" · EDIÇÃO EXTRA":"")+" · "+it.c,60,215);
+  x.fillStyle="#16141f";x.fillRect(70,270,960,760);x.fillStyle="#e5002b";x.fillRect(55,255,960,760);
+  x.fillStyle="#fff";x.font="66px 'Bowlby One',Impact,sans-serif";var y=wrap(x,it.t,90,360,890,80);
+  x.font="600 36px Barlow,Arial,sans-serif";wrap(x,it.b,90,y+20,890,48);
+  x.fillStyle="#16141f";x.font="64px sans-serif";x.fillText("Termômetro da Treta: "+pombos(it.n),60,1120);
+  x.font="bold 34px Barlow,Arial,sans-serif";x.fillText("O bico que não cala. Vila Treta, pousando na treta.",60,1240);
+  c.toBlob(async function(b){try{await dl.save({filename:"pombinha-capa.png",data:b})}catch(e){status("Não consegui salvar a capa.")}},"image/png");
+}
+function falar(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance("Plantão Pombinha News. "+t);u.lang="pt-BR";u.rate=.95;speechSynthesis.speak(u)}
+function acoes(it){
+  var d=el("div","acts");
+  var w=el("a",null,"Mandar no WhatsApp");w.href="https://wa.me/?text="+encodeURIComponent("🕊️ "+it.t+"\n"+location.href);w.target="_blank";w.rel="noopener";d.appendChild(w);
+  if(window.speechSynthesis){var o=el("button",null,"Ouvir manchete");o.onclick=function(){falar(it.t)};d.appendChild(o)}
+  if(dl){var k=el("button",null,"Baixar capa");k.onclick=function(){capa(it)};d.appendChild(k)}
+  if(isAdmin){var r=el("button",null,"Apagar");r.onclick=function(){if(confirm("Apagar esta notícia?"))db.collection("news").doc(it.id).delete()};d.appendChild(r)}
+  return d;
+}
+function badges(it,p){
+  if(it.c==="Quarta da Lamentação")p.appendChild(el("span","live","● AO VIVO"));
+  if(it.extra)p.appendChild(el("span","extra","EDIÇÃO EXTRA"));
+}
+function render(){
+  var eds=[];NEWS.forEach(function(n){var e=n.ed||1;if(eds.indexOf(e)<0)eds.push(e)});eds.sort(function(a,b){return b-a});
+  if(curEd===null||eds.indexOf(curEd)<0)curEd=eds[0]||ED_NOW;
+  var s=$("eds");s.innerHTML="";(eds.length?eds:[ED_NOW]).forEach(function(e){var o=el("option",null,"Edição nº "+e);o.value=e;if(e===curEd)o.selected=true;s.appendChild(o)});
+  var items=NEWS.filter(function(n){return (n.ed||1)===curEd}),hero=$("hero"),grid=$("grid");
+  hero.innerHTML="";grid.innerHTML="";
+  if(!items.length){$("track").replaceChildren();hero.classList.add("hide");if(got)status("Nenhuma notícia nesta edição ainda. A Pombinha está apurando.");return}
+  status("");hero.classList.remove("hide");
+  var h=items[0];
+  var top=el("div");top.appendChild(el("span","tag",h.c));badges(h,top);hero.appendChild(top);
+  hero.appendChild(el("h2",null,h.t));hero.appendChild(el("p",null,h.b));
+  var m=el("div","meta");m.appendChild(el("span",null,"Termômetro da Treta:"));m.appendChild(el("span","term",pombos(h.n)));if(h.by)m.appendChild(el("span","by","por "+h.by));hero.appendChild(m);hero.appendChild(acoes(h));
+  items.slice(1).forEach(function(it){
+    var a=el("article","news"),t=el("div");t.appendChild(el("span","cat",it.c+" "));badges(it,t);a.appendChild(t);
+    a.appendChild(el("h3",null,it.t));a.appendChild(el("p",null,it.b));a.appendChild(el("div","term",pombos(it.n)));
+    if(it.by)a.appendChild(el("div","by","por "+it.by));a.appendChild(acoes(it));grid.appendChild(a);
+  });
+  $("mascote").innerHTML=pomba(h.n>=4?"choc":h.n===3?"fofoca":"oculos");
+  var tr=$("track");tr.innerHTML="";var hs=items.map(function(i){return "🕊️ "+i.t});hs.concat(hs).forEach(function(x){tr.appendChild(el("span",null,x))});
+}
+function rank(){
+  var c=Object.create(null);NEWS.forEach(function(n){var b=(n.by||"").trim();if(b)c[b]=(c[b]||0)+1});
+  var l=Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5),o=$("rank");o.innerHTML="";
+  if(!l.length)$("ouro").textContent="Sem pombo de ouro ainda. Publique com apelido para entrar na disputa.";
+  if(l.length)$("ouro").textContent="Pombo de Ouro: "+l[0][0]+", com "+l[0][1]+" fofoca(s) publicada(s).";
+  l.forEach(function(r){o.appendChild(el("li",null,r[0]+": "+r[1]+" "+pombos(Math.min(r[1],5))))});
+}
+function votos(){
+  var c=0,i=0,me=null;VOTES.forEach(function(v){if(v.v==="c")c++;else if(v.v==="i")i++;if(v.id===uid)me=v.v});
+  $("bc").style.width=(c+i?Math.round(c/(c+i)*100):50)+"%";
+  $("res").textContent=(c+i)?"Culpado: "+c+" · Inocente: "+i+(me?" (seu voto: "+(me==="c"?"culpado":"inocente")+")":""):"Nenhum voto ainda. Seja o primeiro jurado.";
+}
+function fila(){
+  var f=$("fila");f.innerHTML="";
+  if(!TIPS.length){f.appendChild(el("p",null,"Nenhuma denúncia pendente."));return}
+  TIPS.forEach(function(t){
+    var d=el("div","fila");d.appendChild(el("b",null,t.c+": "+t.t));d.appendChild(el("p",null,t.b));
+    d.appendChild(el("div","by",pombos(t.n)+(t.by?" · por "+t.by:" · anônimo")));
+    var a=el("div","acts"),ok=el("button","ok","Aprovar e publicar"),no=el("button","ok","Rejeitar");
+    ok.onclick=async function(){try{await db.approve(t.id)}catch(e){status("Não consegui aprovar.")}};
+    no.onclick=function(){db.collection("tips").doc(t.id).delete()};
+    a.appendChild(ok);a.appendChild(no);d.appendChild(a);f.appendChild(d);
+  });
+}
+function snap(s){return s.docs.map(function(d){var x=d.data();x.id=d.id;return x})}
+$("eds").onchange=function(){curEd=+this.value;render()};
+document.querySelectorAll("button.v").forEach(function(b){b.onclick=async function(){
+  if(!db||!uid){status("Armazenamento local indisponível.");return}
+  try{await db.doc("votes/"+uid).set({v:b.dataset.v})}catch(e){status("Seu acesso não permite votar. Peça ao editor para liberar.")}
+}});
+$("f").onsubmit=async function(e){
+  e.preventDefault();
+  if(!db){status("Sem conexão com o banco.");return}
+  var d={t:$("t").value.trim(),b:$("b").value.trim(),c:$("c").value,n:+$("n").value,by:$("by").value.trim(),extra:$("ex").checked,ts:Date.now(),ed:ED_NOW};
+  if(!d.t||!d.b){status("Preencha a manchete e o relato.");return}
+  d.extra=isAdmin && d.extra;
+  try{
+    await db.collection(isAdmin?"news":"tips").add(d);e.target.reset();
+    status(isAdmin?"Publicado na edição.":"Denúncia enviada. A Pombinha vai apurar.");
+  }catch(err){status("Seu acesso não permite enviar. Peça ao editor para liberar.")}
+};
+$("edicao").textContent="Edição nº "+ED_NOW+" · "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+(function(){var d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));$("prox").textContent="Próxima edição: sexta, "+d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})})();
+$("mascote").innerHTML=pomba("fofoca");
+// Adaptador local: nenhuma autenticação real ou serviço externo de dados.
+(function(){
+  var KEY="pombinha-news-demo-v1", listeners={}, state;
+  function seed(){return {news:[
+    {id:"demo-1",t:"Pombinha flagra reunião secreta no telhado!",b:"Fontes fictícias afirmam que os pombos discutiram a distribuição de migalhas. A reunião terminou sem acordo e com muito arrulho.",c:"Plantão da Treta",n:5,by:"Pombo Repórter",extra:true,ts:Date.now(),ed:ED_NOW},
+    {id:"demo-2",t:"Café acaba antes da reunião começar",b:"O conselho da Vila abriu uma investigação sobre o misterioso desaparecimento do café.",c:"Breaking News",n:3,by:"Bico Fino",ts:Date.now()-1000,ed:ED_NOW},
+    {id:"demo-3",t:"Horóscopo: cuidado com migalhas suspeitas",b:"Os astros recomendam bom humor e distância das fofocas muito sérias.",c:"Horóscopo da Vila Treta",n:2,by:"Pombo Repórter",ts:Date.now()-2000,ed:ED_NOW}],tips:[],votes:[]}}
+  function read(){var raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):seed()}
+  function emit(k){(listeners[k]||[]).forEach(function(fn){fn({docs:state[k].map(function(d){return {id:d.id,data:function(){var x={...d};delete x.id;return x}}})})})}
+  function change(fn,keys){var next=read();fn(next);localStorage.setItem(KEY,JSON.stringify(next));state=next;keys.forEach(emit)}
+  function id(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)}
+  try{state=read();localStorage.setItem(KEY,JSON.stringify(state));}catch(e){status("Armazenamento local indisponível. Abra em um navegador com armazenamento habilitado.");return}
+  uid="visitante-local";
+  db={collection:function(k){return {onSnapshot:function(fn){(listeners[k]||(listeners[k]=[])).push(fn);emit(k)},add:async function(d){change(function(s){s[k].push({...d,id:id()})},[k])},doc:function(i){return {delete:async function(){change(function(s){s[k]=s[k].filter(function(d){return d.id!==i})},[k])}}}}},doc:function(path){return {set:async function(d){change(function(s){s.votes=[{...d,id:uid}]},["votes"])}}},approve:async function(i){change(function(s){var t=s.tips.find(function(d){return d.id===i});if(!t)return;s.news.push({...t,ts:Date.now(),ed:ED_NOW});s.tips=s.tips.filter(function(d){return d.id!==i})},["news","tips"])}};
+  dl={save:async function(o){if(!o.data)throw Error("PNG indisponível");var url=URL.createObjectURL(o.data),a=document.createElement("a");a.href=url;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}};
+  db.collection("news").onSnapshot(function(s){got=true;NEWS=snap(s).sort(function(a,b){return b.ts-a.ts});render();rank()});
+  db.collection("votes").onSnapshot(function(s){VOTES=snap(s);votos()});
+  db.collection("tips").onSnapshot(function(s){TIPS=snap(s);fila()});
+  $("modo").onclick=function(){isAdmin=!isAdmin;$("modbox").classList.toggle("hide",!isAdmin);$("xl").classList.toggle("hide",!isAdmin);$("ex").checked=false;$("modo").textContent=isAdmin?"Sair do modo editor (local)":"Ativar modo editor (local)";$("dica").textContent=isAdmin?"Modo editor demonstrativo: publicação direta.":"Mande a fofoca. O editor aprova antes de ir ao ar.";render()};
+  window.addEventListener("storage",function(e){if(e.key===KEY){try{state=read();["news","tips","votes"].forEach(emit)}catch(err){status("Não consegui atualizar os dados locais.")}}});
+})();
+</script>
+</body>
+</html>
